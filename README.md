@@ -1,72 +1,141 @@
-# 💊 RxVault — Pharmacy Prescription Management System
+# 💊 RxVault – Pharmacy Prescription Management System
 
-A full-stack pharmacy prescription management system with a sleek dark UI built with React + Express.js.
+A full-stack pharmacy management application built with **React 18** and **Node.js/Express.js**. RxVault provides an organized platform for managing patients, doctors, medicine inventory, and prescriptions through a modern dark-themed dashboard.
 
----
+## 🚀 Overview
 
-## 🚀 Quick Start
+RxVault is designed to simplify everyday pharmacy management operations by bringing essential workflows together in one application.
+
+It provides dedicated modules for patient records, doctor information, medicine inventory, and prescription processing, along with a dashboard for monitoring pharmacy activity.
+
+## ✨ Key Features
+
+### 📊 Dashboard
+- Overview statistics and summary cards
+- Revenue chart and medicine category chart
+- Low-stock alerts
+- Recent prescriptions
+
+### 👥 Patient Management
+- Add, edit, and delete patient records
+- Patient information and blood group details
+- Search functionality
+- Profile avatars
+
+### 👨‍⚕️ Doctor Management
+- Doctor information displayed in a card-based layout
+- Specialization details
+- Medical license management
+
+### 💊 Medicine Inventory
+- Medicine inventory management
+- Stock-level indicators
+- Expiry tracking
+- Low-stock alerts
+- Category filtering
+
+### 📋 Prescription Management
+- Create prescriptions with multiple medicines
+- Dispense and cancel prescription workflows
+- Prescription status tracking
+- View and print prescription details
+
+## 🛠️ Technology Stack
+
+| Category | Technologies |
+|---|---|
+| Frontend | React 18, React Router v6 |
+| Backend | Node.js, Express.js |
+| Charts | Recharts |
+| Icons | Lucide Icons |
+| Notifications | React Hot Toast |
+| Unique IDs | UUID |
+| Styling | Custom CSS, CSS Variables |
+| Fonts | Google Fonts – Sora and JetBrains Mono |
+
+## ⚙️ Getting Started
 
 ### Prerequisites
-- Node.js 16+ installed
-- npm or yarn
 
----
+- Node.js 16 or later
+- npm
 
-### 1. Backend Setup
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/rudrajpatel1802/rxvault-pharmacy-management.git
+```
+
+### 2. Navigate to the Project
+
+```bash
+cd rxvault-pharmacy-management
+```
+
+### 3. Install Dependencies
+
+Install the dependencies in the backend and frontend directories:
 
 ```bash
 cd backend
 npm install
-npm start
 ```
 
-Backend API runs at: **http://localhost:5000**
-
----
-
-### 2. Frontend Setup
-
-Open a **new terminal**:
+For the frontend, open another terminal:
 
 ```bash
 cd frontend
 npm install
+```
+
+### 4. Start the Backend
+
+```bash
 npm start
 ```
 
-Frontend runs at: **http://localhost:3000**
+Backend API:
 
----
+`http://localhost:5000`
 
-## ✨ Features
+### 5. Start the Frontend
 
-| Module | Features |
-|--------|----------|
-| **Dashboard** | Stats cards, revenue chart, category pie chart, low-stock alerts, recent prescriptions |
-| **Patients** | Add/Edit/Delete, blood group, search, profile avatars |
-| **Doctors** | Card-based layout, specialization badges, license management |
-| **Medicines** | Inventory with stock bars, expiry tracking, low-stock alerts, category filter |
-| **Prescriptions** | Multi-medicine Rx, dispense workflow, status tracking, view/print modal |
+In a separate terminal:
 
-## 🛠 Tech Stack
+```bash
+npm start
+```
 
-**Frontend:** React 18, React Router v6, Recharts, Lucide Icons, React Hot Toast  
-**Backend:** Node.js, Express.js, UUID (in-memory data)  
-**Design:** Custom dark theme, CSS variables, Google Fonts (Sora + JetBrains Mono)
+Frontend:
+
+`http://localhost:3000`
+
+## 🔌 API Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/stats` | Dashboard statistics |
+| GET, POST | `/api/patients` | List and create patients |
+| GET, PUT, DELETE | `/api/patients/:id` | Manage individual patients |
+| GET, POST | `/api/doctors` | List and create doctors |
+| GET, POST | `/api/medicines` | List and create medicines |
+| GET, POST | `/api/prescriptions` | List and create prescriptions |
+| PATCH | `/api/prescriptions/:id/status` | Update prescription status |
 
 ## 📁 Project Structure
 
-```
-pharmacy-system/
+```text
+rxvault-pharmacy-management/
+│
 ├── backend/
-│   ├── server.js          # Express API with all routes
+│   ├── server.js
 │   └── package.json
+│
 ├── frontend/
 │   ├── public/
-│   │   └── index.html
 │   ├── src/
-│   │   ├── App.js         # App shell with sidebar + routing
-│   │   ├── App.css        # Global dark theme styles
+│   │   ├── App.js
+│   │   ├── App.css
 │   │   ├── index.js
 │   │   ├── pages/
 │   │   │   ├── Dashboard.js
@@ -75,24 +144,32 @@ pharmacy-system/
 │   │   │   ├── Medicines.js
 │   │   │   └── Prescriptions.js
 │   │   └── utils/
-│   │       └── api.js     # Axios API client
+│   │       └── api.js
 │   └── package.json
+│
 └── README.md
 ```
 
-## 🔌 API Endpoints
+## ⚠️ Data Storage Note
 
-| Method | Path | Description |
-|--------|------|-------------|
-| GET | `/api/stats` | Dashboard statistics |
-| GET/POST | `/api/patients` | List / Create patients |
-| GET/PUT/DELETE | `/api/patients/:id` | Get / Update / Delete patient |
-| GET/POST | `/api/doctors` | List / Create doctors |
-| GET/POST | `/api/medicines` | List / Create medicines |
-| GET/POST | `/api/prescriptions` | List / Create prescriptions |
-| PATCH | `/api/prescriptions/:id/status` | Dispense or cancel prescription |
+The current backend uses in-memory storage. This means application data resets when the backend server restarts.
+
+Persistent database integration, such as MongoDB or PostgreSQL, would be a future enhancement.
+
+## 🔮 Future Enhancements
+
+- Database integration for persistent storage
+- User authentication and role-based access
+- Advanced inventory reports
+- Improved analytics and reporting
+- Secure backup and recovery
+
+## 👨‍💻 Author
+
+**Rudra Patel**
+
+[GitHub Profile](https://github.com/rudrajpatel1802)
 
 ---
 
-> **Note:** This uses in-memory storage. Data resets on server restart. For production, integrate MongoDB or PostgreSQL.
-
+*RxVault – Simplifying Pharmacy Management.*
